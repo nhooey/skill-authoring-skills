@@ -1,6 +1,6 @@
 ---
 name: skill-authoring-write-for-a-capable-model
-description: Load when writing or editing a skill, or a brief for a subagent: how to write it for a capable current model.
+description: "Load when writing or editing a skill, or a brief for a subagent: how to write it for a capable current model."
 ---
 
 # Write for a capable model
