@@ -8,10 +8,10 @@
       inputs.nixpkgs-lib.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
-    # `agent-skill-flake` is the builder library, not a skill — it turns skill
+    # `agent-skills-nix` is the builder library, not a skill — it turns skill
     # directories into installable flakes and aggregates them.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
@@ -24,7 +24,7 @@
     {
       nixpkgs,
       flake-parts,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }@inputs:
     let
@@ -32,7 +32,7 @@
       # base install/preview apps. The aggregate is named by owner + topic,
       # since the owner-wide `agent-skills-nhooey-all` collides across every
       # nhooey repo.
-      base = agent-skill-flake.lib.mkAllSkillsFlake {
+      base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = import ./source.nix;
         skillsDir = ./skills;
@@ -44,11 +44,11 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        inputs.agent-skills-nix.flakeModules.devshellSkills
         inputs.treefmt-nix.flakeModule
       ];
 
-      agent-skill-flake.devshellSkills.name = "skill-authoring-skills";
+      agent-skills-nix.devshellSkills.name = "skill-authoring-skills";
 
       flake.reconcileScript = base.reconcileScript;
 
