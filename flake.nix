@@ -18,6 +18,17 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Provides `packages.<system>.plans` for `checks.<system>.plans`.
+    software-design-skills = {
+      url = "github:nhooey/software-design-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        systems.follows = "systems";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
   };
 
   outputs =
@@ -129,6 +140,23 @@
                   bb ${src}/tests/unit/skill_citations_test.clj
                   touch $out
                 '';
+
+              # Validate the declarative plan tree under agents/plans/.
+              plans =
+                pkgs.runCommand "skill-authoring-skills-plans-check"
+                  {
+                    src = pkgs.lib.fileset.toSource {
+                      root = ./.;
+                      fileset = ./agents/plans;
+                    };
+                    nativeBuildInputs = [
+                      inputs.software-design-skills.packages.${system}.plans
+                    ];
+                  }
+                  ''
+                    plans check --plans "$src/agents/plans"
+                    touch "$out"
+                  '';
             };
 
           devshells.default.commands = [
