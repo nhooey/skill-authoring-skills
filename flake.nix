@@ -18,6 +18,14 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    document-skills = {
+      url = "github:nhooey/document-skills";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        treefmt-nix.follows = "treefmt-nix";
+        agent-skills-nix.follows = "agent-skills-nix";
+      };
+    };
   };
 
   outputs =
@@ -153,6 +161,10 @@
             programs = {
               nixfmt.enable = true;
               yamlfmt.enable = true;
+            };
+            settings.formatter.markdown-sentence-per-line = {
+              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
+              includes = [ "*.md" ];
             };
           };
         };
