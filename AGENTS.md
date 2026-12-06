@@ -1,6 +1,8 @@
 # skill-authoring-skills
 
-Tools and agent skills for writing agent skills, as a Nix flake. It holds `skill-citations` (`scripts/skill-citations.clj`, Babashka), which pins each claim in a skill to a span of an upstream Git repository and reports when a newer release changes one. Skills go under `skills/`, prefixed `skill-authoring-`; `README.md` describes the citation format and the CLI.
+Tools and agent skills for writing agent skills, as a Nix flake.
+It holds `skill-citations` (`scripts/skill-citations.clj`, Babashka), which pins each claim in a skill to a span of an upstream Git repository and reports when a newer release changes one.
+Skills go under `skills/`, led by the `skill-authoring` umbrella skill (with any standalone skills prefixed `skill-authoring-`); `README.md` describes the citation format and the CLI.
 
 ## Build and test
 

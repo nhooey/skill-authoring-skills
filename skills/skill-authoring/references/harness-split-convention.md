@@ -1,0 +1,33 @@
+# Harness-specific and conditional separation
+
+Keep `SKILL.md` and `references/` harness-neutral so every agent reads only the rules that apply to its own environment and task.
+
+## Harness-specific files (`harness/<harness>.md`)
+
+Move harness-specific details out of `SKILL.md` into `harness/<harness>.md`:
+
+- Harness-specific tool names (for example, `AskUserQuestion` vs. `ask_question`, or `Read`/`Edit` vs. `read_file`/`edit_file`).
+- Hook mechanics, harness environment variables (`${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`, `CLAUDE_ENV_FILE`), and `!cat` command expansions.
+- Vendor-specific workarounds, sandbox behavior, and UI affordances.
+
+Use canonical vendor names for filenames under `harness/`:
+
+| Vendor | File |
+| --- | --- |
+| Claude Code | `harness/claude-code.md` |
+| Antigravity | `harness/antigravity.md` |
+| Codex | `harness/codex.md` |
+| OpenCode | `harness/opencode.md` |
+
+Avoid ad-hoc aliases such as `claude.md`, `agy.md`, or `openai.md`.
+In `SKILL.md`, state once that the agent loads `harness/<vendor>.md` for its active harness when present.
+
+## Conditional branches (`references/<condition>.md`)
+
+Put branching that depends on the task, operating system, language, or repository layout—not the agent harness—into `references/<condition>.md` (for example, `references/macos.md`, `references/python.md`, or `references/monorepo.md`).
+Route to a conditional file from `SKILL.md`'s routing table only when that condition holds.
+
+## Nix packaging
+
+`agent-skills-nix` ships `SKILL.md`, `references/`, and `scripts/` by default.
+When a skill includes a `harness/` directory, pass `extraDirs = [ "harness" ]` (or `[ "harness" "model-tiers" ]`) to `mkSkillFlake` and `mkAllSkillsFlake` so the directory is installed with the skill.
