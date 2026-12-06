@@ -45,6 +45,10 @@
         source = import ./source.nix;
         skillsDir = ./skills;
         name = "agent-skills-nhooey-skill-authoring-all";
+        extraDirs = [
+          "harness"
+          "model-tiers"
+        ];
       };
 
       citationsFor = pkgs: import ./nix/citations.nix { inherit pkgs; };

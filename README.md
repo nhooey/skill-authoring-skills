@@ -1,12 +1,14 @@
 # skill-authoring-skills
 
-Tools and [Agent Skills](https://www.anthropic.com/engineering/agent-skills) for writing agent skills. It holds `skill-citations`, which pins every claim in a skill to a span of an upstream Git repo and reports when a newer release changes one. The skills, prefixed `skill-authoring-`, go under `skills/`.
+Tools and [Agent Skills](https://www.anthropic.com/engineering/agent-skills) for writing agent skills.
+It holds `skill-citations`, which pins every claim in a skill to a span of an upstream Git repo and reports when a newer release changes one.
+Skills live under `skills/`, led by the `skill-authoring` umbrella skill (with any standalone skills prefixed `skill-authoring-`).
 
 ## Skills
 
-| Skill                                                                                                    | What it does                                                                                                              |
-| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| [`skill-authoring-write-for-a-capable-model`](skills/skill-authoring-write-for-a-capable-model/SKILL.md) | Sets how skills and subagent briefs are written for a capable current model: each rule once, and nothing it can work out. |
+| Skill | What it does |
+| --- | --- |
+| [`skill-authoring`](skills/skill-authoring/SKILL.md) | Umbrella skill for authoring agent skills and subagent briefs: router/umbrella layouts with `references/`, startup description budgets, harness-specific (`harness/`) and conditional splits, and frontier-first writing with optional `model-tiers/` scaffolding. |
 
 ## Citing upstream sources
 
