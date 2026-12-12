@@ -14,18 +14,6 @@
       url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    treefmt-nix = {
-      url = "github:numtide/treefmt-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    document-skills = {
-      url = "github:nhooey/document-skills";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-        treefmt-nix.follows = "treefmt-nix";
-        agent-skills-nix.follows = "agent-skills-nix";
-      };
-    };
   };
 
   outputs =
@@ -55,12 +43,29 @@
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
+      # Partition development-only outputs (`checks`, `devShells`, `formatter`)
+      # into `./dev`, keeping `treefmt-nix`, `document-skills`, and
+      # `declarative-plans` out of the root `flake.lock` for downstream
+      # consumers.
       imports = [
-        inputs.agent-skills-nix.flakeModules.devshellSkills
-        inputs.treefmt-nix.flakeModule
+        inputs.flake-parts.flakeModules.partitions
       ];
 
-      agent-skills-nix.devshellSkills.name = "skill-authoring-skills";
+      partitionedAttrs = {
+        checks = "dev";
+        devShells = "dev";
+        formatter = "dev";
+      };
+
+      partitions.dev = {
+        extraInputsFlake = ./dev;
+        module = {
+          imports = [
+            ./dev/flake-module.nix
+            inputs.agent-skills-nix.flakeModules.devshellSkills
+          ];
+        };
+      };
 
       flake.reconcileScript = base.reconcileScript;
 
@@ -94,15 +99,6 @@
         { pkgs, system, ... }:
         let
           citations = citationsFor pkgs;
-
-          citationsTests = pkgs.writeShellApplication {
-            name = "skill-citations-tests";
-            runtimeInputs = [
-              pkgs.babashka
-              pkgs.git
-            ];
-            text = builtins.readFile ./scripts/skill-citations-tests.sh;
-          };
         in
         {
           packages = base.packages.${system} // {
@@ -114,61 +110,6 @@
               type = "app";
               program = pkgs.lib.getExe citations.tool;
               meta.description = "Lock, verify or drift-check a skill's upstream citations";
-            };
-          };
-
-          # This repo's own skills, and a fixture citing pitch-io/uix, whose
-          # GitHub releases are named by commit hash.
-          checks =
-            citations.checks { root = ./.; }
-            // citations.checks {
-              root = ./.;
-              skillsDir = "tests/skills";
-            }
-            // {
-              # Unit and offline end-to-end tests of skill-citations.
-              skill-citations-tests =
-                let
-                  src = pkgs.lib.fileset.toSource {
-                    root = ./.;
-                    fileset = pkgs.lib.fileset.unions [
-                      ./scripts
-                      ./tests/unit
-                    ];
-                  };
-                in
-                pkgs.runCommand "skill-citations-tests" { nativeBuildInputs = [ pkgs.babashka ]; } ''
-                  bb ${src}/tests/unit/skill_citations_test.clj
-                  touch $out
-                '';
-            };
-
-          devshells.default.commands = [
-            {
-              category = "skills";
-              name = "skill-citations";
-              help = "lock, verify or drift-check a skill's upstream citations";
-              package = citations.tool;
-            }
-            {
-              category = "tests";
-              name = "skill-citations-tests";
-              help = "run skill-citations' unit and offline end-to-end tests";
-              package = citationsTests;
-            }
-          ];
-
-          devshells.default.packages = [ pkgs.babashka ];
-
-          treefmt = {
-            projectRootFile = "flake.nix";
-            programs = {
-              nixfmt.enable = true;
-              yamlfmt.enable = true;
-            };
-            settings.formatter.markdown-sentence-per-line = {
-              command = pkgs.lib.getExe inputs.document-skills.packages.${system}.markdown-sentence-per-line;
-              includes = [ "*.md" ];
             };
           };
         };
