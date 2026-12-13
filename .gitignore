@@ -4,7 +4,7 @@
 /skills/*/result
 /skills/*/result-*
 
-# Project-scope skills the dev-shell reconcile hook installs; the skills'
+# Project-scope skills installed by agent-skills-nix reconcile; the skills'
 # preferences files beside them are the project's own. .claude/skills is a
 # symlink to .agents/skills, which a pattern with a trailing slash misses.
 /.agents/skills/*
