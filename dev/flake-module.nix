@@ -8,10 +8,9 @@ let
 in
 {
   imports = [
+    inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
   ];
-
-  agent-skills-nix.devshellSkills.name = "skill-authoring-skills";
 
   perSystem =
     { pkgs, system, ... }:
@@ -74,26 +73,34 @@ in
               '';
         };
 
-      devshells.default.commands = [
-        {
-          category = "skills";
-          name = "skill-citations";
-          help = "lock, verify or drift-check a skill's upstream citations";
-          package = citations.tool;
-        }
-        {
-          category = "tests";
-          name = "skill-citations-tests";
-          help = "run skill-citations' unit and offline end-to-end tests";
-          package = citationsTests;
-        }
-      ];
+      devshells.default = {
+        name = "skill-authoring-skills";
+        motd = "skill-authoring-skills dev shell — run `menu` to list commands\n";
 
-      devshells.default.packages = [
-        markdownSentencePerLinePkg
-        plansPkg
-        pkgs.babashka
-      ];
+        commands = [
+          # skills
+          {
+            category = "skills";
+            name = "skill-citations";
+            help = "lock, verify or drift-check a skill's upstream citations";
+            package = citations.tool;
+          }
+
+          # tests
+          {
+            category = "tests";
+            name = "skill-citations-tests";
+            help = "run skill-citations' unit and offline end-to-end tests";
+            package = citationsTests;
+          }
+        ];
+
+        packages = [
+          markdownSentencePerLinePkg
+          plansPkg
+          pkgs.babashka
+        ];
+      };
 
       treefmt = {
         projectRootFile = "flake.nix";

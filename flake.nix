@@ -62,7 +62,6 @@
         module = {
           imports = [
             ./dev/flake-module.nix
-            inputs.agent-skills-nix.flakeModules.devshellSkills
           ];
         };
       };
