@@ -19,9 +19,9 @@ skills/<umbrella>/
 
 ## Thin `SKILL.md` router
 
-- Open with family-wide invariants that hold across every topic.
-- Follow with a two-column routing table mapping concrete triggers to relative links in `references/`.
-- Keep topic rules, schemas, and examples in `references/<topic>.md` rather than duplicating them in `SKILL.md`.
+- Include a concise inline `## Core invariants` section (`~10–15` bullets, `<600` tokens) covering the non-obvious rules a frontier model would otherwise miss on Hop 1; `skill-lint` (`router-core-invariants`) fails any router linking to `references/` without inline core invariants.
+- Follow with a routing table mapping concrete triggers to relative links in `references/`.
+- Keep deep checklists, schemas, and examples in `references/<topic>.md` rather than duplicating them in `SKILL.md`.
 
 ## Cross-references
 

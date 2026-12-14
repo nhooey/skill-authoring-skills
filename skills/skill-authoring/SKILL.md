@@ -11,8 +11,8 @@ Conventions for structuring, sizing, and writing agent skills and subagent brief
 
 - State each rule once as current state, with one sentence per line in Markdown and no history notes.
 - Write `SKILL.md` for a frontier-capability model: keep non-obvious local invariants, commands, schemas, and gotchas, and omit boilerplate a frontier model derives.
-- Keep `SKILL.md` harness-neutral and its frontmatter `description` single-line, trigger-focused, and within 10–15 words (hard cap 20 words and 150 characters).
-- Group multi-topic skill families under one umbrella `SKILL.md` that routes to topic files in `references/`.
+- Keep `SKILL.md` harness-neutral and its frontmatter `description` single-line, trigger-focused with negative scope boundaries, and within 10–15 words (hard cap 20 words and 150 characters).
+- Group multi-topic skill families under one umbrella `SKILL.md` that includes a concise inline `## Core invariants` section (`~10–15` bullets, `<600` tokens) and routes to topic files in `references/`.
 - Retire standalone startup `SKILL.md` prose once a deterministic check enforces the rule.
 
 ## Routing

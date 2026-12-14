@@ -1,0 +1,212 @@
+{
+  "skills": [
+    {
+      "name": "writing-hygiene",
+      "description": "Load when structuring reports, plans, or docs (lists, tables, headings, deltas); not for Markdown syntax or git commits.",
+      "positive_cues": [
+        "report",
+        "reports",
+        "plan",
+        "plans",
+        "doc",
+        "docs",
+        "list",
+        "lists",
+        "table",
+        "tables",
+        "heading",
+        "headings",
+        "delta",
+        "deltas",
+        "structure",
+        "structuring",
+        "prose",
+        "summary",
+        "progressive disclosure",
+        "canonical label"
+      ],
+      "negative_cues": [
+        "markdown syntax",
+        "rumdl",
+        "mermaid",
+        "terminal",
+        "git commit",
+        "commit message",
+        "rebase",
+        "worktree",
+        "subagent",
+        "architecture",
+        "refactor"
+      ],
+      "should_trigger": [
+        "Structure this audit report with progressive disclosure and comparison tables",
+        "Rewrite these prose lists and headings into a declarative plan summary",
+        "Clean up the docs to use before-after deltas and canonical labels"
+      ],
+      "should_not_trigger": [
+        "Fix the rumdl Markdown syntax error and Mermaid diagram in this file",
+        "Write a git commit message and rebase this branch",
+        "Design the module architecture and refactor the parser"
+      ]
+    },
+    {
+      "name": "markdown-hygiene",
+      "description": "Load before formatting Markdown tables, Mermaid, collapsible blocks, or terminal output; not for prose structure or git workflow.",
+      "positive_cues": [
+        "markdown",
+        "table",
+        "tables",
+        "mermaid",
+        "collapsible",
+        "details",
+        "terminal",
+        "backtick",
+        "backticks",
+        "rumdl",
+        "spacer",
+        "box_table",
+        "formatting"
+      ],
+      "negative_cues": [
+        "prose structure",
+        "progressive disclosure",
+        "git workflow",
+        "git commit",
+        "branch",
+        "rebase",
+        "subagent",
+        "architecture",
+        "refactor"
+      ],
+      "should_trigger": [
+        "Format this Markdown table and Mermaid flowchart for terminal output",
+        "Add collapsible details blocks and fix rumdl formatting",
+        "Render a terminal table with proper backticks and spacer rows"
+      ],
+      "should_not_trigger": [
+        "Decide the prose structure and progressive disclosure layers for this audit",
+        "Run a git workflow rebase and tidy the merged branch",
+        "Delegate a subagent to refactor the architecture"
+      ]
+    },
+    {
+      "name": "design-hygiene",
+      "description": "Load when designing architecture, picking languages, structuring config defaults, parsing formats, or planning refactors; not for prose or git.",
+      "positive_cues": [
+        "architecture",
+        "design",
+        "designing",
+        "language",
+        "languages",
+        "config",
+        "defaults",
+        "parse",
+        "parsing",
+        "parser",
+        "refactor",
+        "refactors",
+        "prefactor",
+        "workaround",
+        "canary",
+        "inline file"
+      ],
+      "negative_cues": [
+        "prose",
+        "report",
+        "markdown",
+        "git commit",
+        "branch",
+        "pull request",
+        "subagent",
+        "cmux",
+        "browser"
+      ],
+      "should_trigger": [
+        "Design the architecture and pick a language for this reconciliation tool",
+        "Structure the shipped config defaults and replace regex with a real parser",
+        "Plan a prefactoring commit before adding the upstream workaround canary"
+      ],
+      "should_not_trigger": [
+        "Rewrite the prose in this report into tables",
+        "Draft a pull request and git commit for this branch",
+        "Launch a cmux subagent to inspect a browser tab"
+      ]
+    },
+    {
+      "name": "coding-agent-workflows",
+      "description": "Load when delegating subagents, running headless/cmux sessions, shaping shell calls, or routing feedback; not for git or browsers.",
+      "positive_cues": [
+        "subagent",
+        "subagents",
+        "delegate",
+        "delegating",
+        "headless",
+        "cmux",
+        "tmux",
+        "shell call",
+        "shell calls",
+        "prefix-matchable",
+        "feedback",
+        "build limit",
+        "build limits",
+        "worktree",
+        "vpn",
+        "scratchpad"
+      ],
+      "negative_cues": [
+        "git commit",
+        "git rebase",
+        "browser",
+        "chrome",
+        "playwright",
+        "markdown table",
+        "prose",
+        "language choice"
+      ],
+      "should_trigger": [
+        "Delegate three parallel subagents in headless cmux sessions with worktree isolation",
+        "Rewrite these shell calls to be prefix-matchable without cd chains",
+        "Route this standing user feedback to the right skill or config layer"
+      ],
+      "should_not_trigger": [
+        "Open Chrome in the browser and review the draft comment",
+        "Create a git commit and rebase onto origin/master",
+        "Format this Markdown table for terminal output"
+      ]
+    },
+    {
+      "name": "skill-authoring",
+      "description": "Load when authoring, editing, or restructuring agent skills, subagent briefs, or skill collections.",
+      "skill_md_path": "skills/skill-authoring/SKILL.md",
+      "positive_cues": [
+        "skill",
+        "skills",
+        "skill.md",
+        "subagent brief",
+        "subagent briefs",
+        "skill collection",
+        "skill collections",
+        "router",
+        "frontmatter",
+        "enforcement.json"
+      ],
+      "negative_cues": [
+        "git rebase",
+        "browser",
+        "mermaid",
+        "parser",
+        "vpn"
+      ],
+      "should_trigger": [
+        "Restructure this skill collection into an umbrella router SKILL.md",
+        "Edit the frontmatter description and subagent brief for this agent skill",
+        "Add an enforcement.json manifest to the new skill"
+      ],
+      "should_not_trigger": [
+        "Run git rebase and push the branch",
+        "Fix the Mermaid diagram in the README",
+        "Check whether the VPN is blocking this domain"
+      ]
+    }
+  ]
+}

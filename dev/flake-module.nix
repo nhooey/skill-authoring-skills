@@ -56,6 +56,23 @@ in
               touch $out
             '';
 
+          # Trigger-description regression eval fixtures for umbrella skills.
+          trigger-evals-tests =
+            let
+              src = pkgs.lib.fileset.toSource {
+                root = ../.;
+                fileset = pkgs.lib.fileset.unions [
+                  ../skills
+                  ../tests/fixtures/trigger-evals
+                  ../tests/unit/test_trigger_evals.py
+                ];
+              };
+            in
+            pkgs.runCommand "trigger-evals-tests" { nativeBuildInputs = [ pkgs.python3Minimal ]; } ''
+              python3 -I ${src}/tests/unit/test_trigger_evals.py
+              touch $out
+            '';
+
           plans =
             pkgs.runCommand "plans-check"
               {

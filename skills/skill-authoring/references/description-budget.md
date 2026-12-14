@@ -8,8 +8,9 @@ Keeping every `SKILL.md` description terse preserves startup capacity for the wh
 - **Single line:** write `description` as a single-line YAML string, with no block scalar (`>`, `|`) and no embedded newline.
 - **Target length:** 10–15 words.
 - **Hard cap:** 20 words and 150 characters.
-- **Trigger-focused:** state when to load the skill, opening on a trigger clause such as `Load when ...`.
-- **No content inventories:** omit `"Covers ..."`, topic enumerations, and implementation details.
+- **Trigger-focused with negative scope boundaries:** state concrete user intent cues opening on a trigger clause such as `Load when ...`, and exclude adjacent sibling domains (`; not for ...`) instead of listing catch-all nouns that match every turn.
+- **No content inventories:** omit `"Covers ..."`, flat topic enumerations, `"whenever"`, `"every"`, and implementation details.
+- **Trigger regression fixtures:** maintain `should-trigger` and `should-not-trigger` prompt fixtures in `tests/fixtures/trigger-evals/` verified by `nix flake check`.
 
 ## Examples
 
