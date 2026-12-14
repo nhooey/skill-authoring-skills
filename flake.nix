@@ -24,8 +24,8 @@
       ...
     }@inputs:
     let
-      # Every skill under ./skills, built into per-skill packages plus the
-      # base install/preview apps. The aggregate is named by owner + topic,
+      # Every skill under ./skills, built into per-skill packages and the
+      # aggregate env. The aggregate is named by owner + topic,
       # since the owner-wide `agent-skills-nhooey-all` collides across every
       # nhooey repo.
       base = agent-skills-nix.lib.mkAllSkillsFlake {
@@ -66,8 +66,6 @@
         };
       };
 
-      flake.reconcileScript = base.reconcileScript;
-
       # For another flake's checks, so its `nix flake check` verifies its
       # skills' citations without depending on the repo the skills cite:
       #
@@ -104,7 +102,7 @@
             skill-citations = citations.tool;
           };
 
-          apps = base.apps.${system} // {
+          apps = {
             skill-citations = {
               type = "app";
               program = pkgs.lib.getExe citations.tool;
