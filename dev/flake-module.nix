@@ -23,7 +23,7 @@ in
           pkgs.babashka
           pkgs.git
         ];
-        text = builtins.readFile ../scripts/skill-citations-tests.sh;
+        text = builtins.readFile ../tests/skill-citations-tests.sh;
       };
 
       markdownSentencePerLinePkg = inputs.document-skills.packages.${system}.markdown-sentence-per-line;
@@ -37,7 +37,7 @@ in
         citations.checks { root = ../.; }
         // citations.checks {
           root = ../.;
-          skillsDir = "tests/skills";
+          skillsDir = "tests/fixtures";
         }
         // {
           # Unit and offline end-to-end tests of skill-citations.

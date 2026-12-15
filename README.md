@@ -66,7 +66,7 @@ A check runs `verify` in the sandbox. It fetches each cited file by raw URL at t
 
 `nix develop` enters the dev shell and puts `skill-citations` and `skill-citations-tests` on the path (`menu` lists them, and each takes `--help`).
 `nix run github:nhooey/agent-skills-nix#reconcile` reconciles the project AI skills declared in `.agents/skills.yaml` into `.agents/skills/`.
-`nix flake check` runs the citation checks of `skills/` and of the fixture in `tests/skills/uix-fixture`, which cites pitch-io/uix at a hash-named release, and the tests in `tests/unit/` (`skill-citations-tests` runs them alone).
+`nix flake check` runs the citation checks of `skills/` and of the fixture in `tests/fixtures/uix-fixture`, which cites pitch-io/uix at a hash-named release, and the tests in `tests/unit/` (`skill-citations-tests` runs them alone).
 `nix fmt` formats with treefmt.
 
 ## License
