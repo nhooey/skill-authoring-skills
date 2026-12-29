@@ -188,7 +188,9 @@
         "skill collections",
         "router",
         "frontmatter",
-        "enforcement.json"
+        "check-fragments.yaml",
+        "effective-enforcement.yaml",
+        "model-tiers"
       ],
       "negative_cues": [
         "git rebase",
@@ -200,7 +202,7 @@
       "should_trigger": [
         "Restructure this skill collection into an umbrella router SKILL.md",
         "Edit the frontmatter description and subagent brief for this agent skill",
-        "Add an enforcement.json manifest to the new skill"
+        "Add a norma check-fragments.yaml catalog and model-tiers scaffolding to the skill"
       ],
       "should_not_trigger": [
         "Run git rebase and push the branch",
