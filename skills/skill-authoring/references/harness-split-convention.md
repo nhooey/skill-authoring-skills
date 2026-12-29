@@ -10,6 +10,8 @@ Move harness-specific details out of `SKILL.md` into `harness/<harness>.md`:
 - Hook mechanics, harness environment variables (`${CLAUDE_SKILL_DIR}`, `${CLAUDE_PROJECT_DIR}`, `CLAUDE_ENV_FILE`), and `!cat` command expansions.
 - Vendor-specific workarounds, sandbox behavior, and UI affordances.
 
+Leave `harness/<harness>.md` untouched for general, harness-agnostic workflow policies; edit a harness file only when a change introduces a vendor-specific tool name, flag, hook, env var, or bug workaround.
+
 Use canonical vendor names for filenames under `harness/`:
 
 | Vendor | File |

@@ -9,7 +9,7 @@ Conventions for structuring, sizing, and writing agent skills and subagent brief
 
 ## Core invariants
 
-- State each rule once as current state, with one sentence per line in Markdown and no history notes.
+- State each rule once as current state, proportional to its complexity (1–3 lines in one canonical file for a simple rule; never mirror general rules into `harness/<vendor>.md`), with one sentence per line in Markdown and no history notes.
 - Write `SKILL.md` as the `frontier` projection for frontier-capability models: keep non-obvious local invariants, commands, schemas, and gotchas, and isolate optional smaller-model scaffolding under `model-tiers/{standard,compact}.md`.
 - Keep `SKILL.md` harness-neutral and its frontmatter `description` single-line, trigger-focused with negative scope boundaries, and within 10–15 words (hard cap 20 words and 150 characters).
 - Group multi-topic skill families under one umbrella `SKILL.md` that includes a concise inline `## Core invariants` section (`~10–15` bullets, `<600` tokens) and routes to topic files in `references/`.

@@ -22,6 +22,7 @@ Package skills from the repository root with `agent-skills-nix` (`mkSkillRepoFla
 - Include a concise inline `## Core invariants` section (`~10–15` bullets, `<600` tokens) covering the non-obvious rules a frontier model would otherwise miss on Hop 1; `skill-lint` (`router-core-invariants`) fails any router linking to `references/` without inline core invariants.
 - Follow with a routing table mapping concrete triggers to relative links in `references/`.
 - Keep deep checklists, schemas, and examples in `references/<topic>.md` rather than duplicating them in `SKILL.md`.
+- Match diff size to concept complexity: state a simple rule once in its canonical place (1–3 lines) rather than adding a new heading, multi-bullet checklist, or multi-file restatement; peer skills add at most a one-line cross-reference when omission would mislead.
 - Link every present companion file under `harness/` and `model-tiers/` from `SKILL.md` with a relative Markdown link so `skill-description`'s `orphan-layer-files` check passes.
 
 ## Cross-references
