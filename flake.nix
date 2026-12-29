@@ -1,5 +1,5 @@
 {
-  description = "skill-authoring-skills: skills and tools for writing agent skills, as a Nix flake";
+  description = "skill-authoring-skills: agent skills for authoring agent skills, as a Nix flake";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -42,11 +42,9 @@
           "model-tiers"
         ];
       };
-
-      citationsFor = pkgs: import ./nix/citations.nix { inherit pkgs; };
     in
     flake-parts.lib.mkFlake { inherit inputs; } {
-      systems = import inputs.systems;
+      systems = agent-skills-nix.lib.defaultSystems;
       # Partition development-only outputs (`checks`, `devShells`, `formatter`)
       # into `./dev`, keeping `treefmt-nix`, `document-skills`, and
       # `declarative-plans` out of the root `flake.lock` for downstream
@@ -70,49 +68,10 @@
         };
       };
 
-      # For another flake's checks, so its `nix flake check` verifies its
-      # skills' citations without depending on the repo the skills cite:
-      #
-      #   checks = skill-authoring-skills.lib.citationChecks { inherit pkgs; root = ./.; };
-      #
-      # `citationChecks` gives one `citations-<skill>` check per directory
-      # under `root`/`skillsDir` (default "skills") with a
-      # citations.lock.json; `citationCheck` builds one, for a skill at
-      # `root`/`skill`.
-      flake.lib = {
-        citationChecks =
-          {
-            pkgs,
-            root,
-            skillsDir ? "skills",
-          }:
-          (citationsFor pkgs).checks { inherit root skillsDir; };
-        citationCheck =
-          {
-            pkgs,
-            root,
-            skill,
-          }:
-          (citationsFor pkgs).check { inherit root skill; };
-      };
-
       perSystem =
-        { pkgs, system, ... }:
-        let
-          citations = citationsFor pkgs;
-        in
+        { system, ... }:
         {
-          packages = base.packages.${system} // {
-            skill-citations = citations.tool;
-          };
-
-          apps = {
-            skill-citations = {
-              type = "app";
-              program = pkgs.lib.getExe citations.tool;
-              meta.description = "Lock, verify or drift-check a skill's upstream citations";
-            };
-          };
+          packages = base.packages.${system};
         };
     };
 }

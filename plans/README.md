@@ -11,4 +11,4 @@ When the `plans` CLI is available on `PATH`, run `plans status` for rollups and 
 
 ## Boundaries & cross-plan order
 
-- **Bundled scripts fail loudly:** Owns the fail-fast scripting standard for bundled skill `scripts/` directories and the follow-up repository audit; skill citation tooling and trigger evaluation checks remain outside its scope.
+- **Bundled scripts fail loudly:** Owns the fail-fast scripting standard for bundled skill `scripts/` directories and the follow-up repository audit; trigger evaluation checks remain outside its scope.

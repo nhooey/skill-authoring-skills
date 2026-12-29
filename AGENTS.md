@@ -1,14 +1,12 @@
 # skill-authoring-skills
 
-Tools and agent skills for writing agent skills, as a Nix flake.
-It holds `skill-citations` (`scripts/skill-citations.clj`, Babashka), which pins each claim in a skill to a span of an upstream Git repository and reports when a newer release changes one.
-Skills go under `skills/`, led by the `skill-authoring` umbrella skill (with any standalone skills prefixed `skill-authoring-`); `README.md` describes the citation format and the CLI.
+Agent skills for writing agent skills, packaged as a Nix flake.
+Skills live under `skills/`, led by the `skill-authoring` umbrella skill (with any standalone skills prefixed `skill-authoring-`).
 
 ## Build and test
 
-- `nix develop` enters the dev shell and puts `skill-citations` and `skill-citations-tests` on the path; `menu` lists them.
-  Each takes `--help`, as does each `skill-citations` command.
+- `nix develop` enters the dev shell (`menu` lists `check`, `fmt`, `trigger-evals-tests`, and `update-flake`).
 - `nix run github:nhooey/agent-skills-nix#reconcile` reconciles the project AI skills declared in `.agents/skills.yaml` into `.agents/skills/`.
-- `nix flake check` builds every skill package and runs the `citations-<skill>` checks (for `skills/` and `tests/fixtures/uix-fixture`), `skill-citations-tests`, `trigger-evals-tests`, `plans`, and `treefmt`.
-- `skill-citations-tests` runs those tests alone, in a second or two.
+- `nix flake check` builds every skill package and runs all checks (trigger evaluations, plan graph validation, `agent-skills-nix` mechanical checks, and `treefmt`).
+- `trigger-evals-tests` runs `tests/unit/test_trigger_evals.py` directly.
 - `nix fmt` formats with treefmt.

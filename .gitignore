@@ -1,8 +1,6 @@
-# `nix build` symlinks (root flake + per-skill sub-flakes)
+# `nix build` symlinks
 /result
 /result-*
-/skills/*/result
-/skills/*/result-*
 
 # Project-scope skills installed by agent-skills-nix reconcile; the skills'
 # preferences files beside them are the project's own. .claude/skills is a
