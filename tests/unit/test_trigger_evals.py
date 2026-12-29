@@ -16,7 +16,9 @@ from pathlib import Path
 from typing import Mapping, Sequence, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-FIXTURE_PATH = ROOT / "tests" / "fixtures" / "trigger-evals" / "umbrella-descriptions.json"
+FIXTURE_PATH = (
+    ROOT / "tests" / "fixtures" / "trigger-evals" / "umbrella-descriptions.json"
+)
 
 MAX_WORDS = 20
 MAX_CHARS = 150
@@ -80,7 +82,9 @@ def description_budget_errors(name: str, description: str) -> Tuple[str, ...]:
     if words > MAX_WORDS:
         errors.append(f"{name}: description has {words} words (max {MAX_WORDS})")
     if len(description) > MAX_CHARS:
-        errors.append(f"{name}: description has {len(description)} chars (max {MAX_CHARS})")
+        errors.append(
+            f"{name}: description has {len(description)} chars (max {MAX_CHARS})"
+        )
     for label, pattern in FORBIDDEN_PATTERNS:
         if pattern.search(description):
             errors.append(f"{name}: description violates {label}")
@@ -88,7 +92,10 @@ def description_budget_errors(name: str, description: str) -> Tuple[str, ...]:
 
 
 def _cue_matches(prompt_lower: str, cue: str) -> bool:
-    return re.search(r"(?<![a-z0-9_])" + re.escape(cue) + r"(?![a-z0-9_])", prompt_lower) is not None
+    return (
+        re.search(r"(?<![a-z0-9_])" + re.escape(cue) + r"(?![a-z0-9_])", prompt_lower)
+        is not None
+    )
 
 
 def score_prompt(fixture: SkillTriggerFixture, prompt: str) -> int:
