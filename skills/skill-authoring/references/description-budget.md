@@ -14,12 +14,12 @@ Keeping every `SKILL.md` description terse preserves startup capacity for the wh
 
 ## Examples
 
-- **Avoid (inventory, over budget):** `Load when writing or editing a SKILL.md. Covers router layout, description budgets, harness splits, capability tiers, preferences, and enforcement manifests.`
+- **Avoid (inventory, over budget):** `Load when writing or editing a SKILL.md. Covers router layout, description budgets, harness splits, capability tiers, preferences, and check catalogs.`
 - **Prefer (13 words, 97 characters):** `Load when authoring, editing, or restructuring agent skills, subagent briefs, or skill collections.`
 
 ## Rich human descriptions
 
 Put full human-readable descriptions outside startup context:
 
-- **Nix package metadata:** set the flake-level `description` and pass a descriptive `description` argument to `agent-skills-nix.lib.mkSkillFlake` (which populates `meta.description` on the derivation).
+- **Nix package metadata:** set the root flake `description` and pass per-skill `descriptions` and `longDescriptions` to `agent-skills-nix.lib.mkAllSkillsFlake` or `mkSkillRepoFlake` (or `description` and `longDescription` to `mkSkillFlake` in a single-skill repository) to populate `meta.description` and `meta.longDescription` on each derivation.
 - **Repository `README.md`:** summarize each skill's scope, topics, and bundled tools in prose or a skills table.

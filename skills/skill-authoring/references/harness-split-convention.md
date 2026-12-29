@@ -20,7 +20,7 @@ Use canonical vendor names for filenames under `harness/`:
 | OpenCode | `harness/opencode.md` |
 
 Avoid ad-hoc aliases such as `claude.md`, `agy.md`, or `openai.md`.
-In `SKILL.md`, state once that the agent loads `harness/<vendor>.md` for its active harness when present.
+In `SKILL.md`, state once that the agent loads `harness/<vendor>.md` for its active harness when present, and link each present `harness/<vendor>.md` file with a relative Markdown link so `skill-description`'s `orphan-layer-files` check passes.
 
 ## Conditional branches (`references/<condition>.md`)
 
@@ -29,5 +29,5 @@ Route to a conditional file from `SKILL.md`'s routing table only when that condi
 
 ## Nix packaging
 
-`agent-skills-nix` ships `SKILL.md`, `references/`, and `scripts/` by default.
-When a skill includes a `harness/` directory, pass `extraDirs = [ "harness" ]` (or `[ "harness" "model-tiers" ]`) to `mkSkillFlake` and `mkAllSkillsFlake` so the directory is installed with the skill.
+`agent-skills-nix` (`mkSkillFlake`, `mkAllSkillsFlake`, and `mkSkillRepoFlake`) ships `SKILL.md`, `preferences.defaults.md`, `references/`, `scripts/`, `harness/`, and `model-tiers/` by default.
+Pass `extraDirs = [ "harness" ]` (or `[ "harness" "model-tiers" ]`) only when pinning an older `agent-skills-nix` revision, and use `extraDirs` for additional custom top-level directories.

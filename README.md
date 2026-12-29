@@ -8,7 +8,7 @@ Skills live under `skills/`, led by the `skill-authoring` umbrella skill (with a
 
 | Skill | What it does |
 | --- | --- |
-| [`skill-authoring`](skills/skill-authoring/SKILL.md) | Umbrella skill for authoring agent skills and subagent briefs: router/umbrella layouts with `references/`, startup description budgets, harness-specific (`harness/`) and conditional splits, and frontier-first writing with optional `model-tiers/` scaffolding. |
+| [`skill-authoring`](skills/skill-authoring/SKILL.md) | Umbrella skill for authoring agent skills and subagent briefs: router/umbrella layouts with `references/`, `norma` v`1.0` check catalogs (`check-fragments.yaml`) and effective enforcement (`effective-enforcement.yaml`), startup description budgets, harness-specific (`harness/`) and conditional splits, and `frontier`-first writing with `model-tiers/{standard,compact}.md` scaffolding. |
 
 ## Citing upstream sources
 
@@ -66,7 +66,7 @@ A check runs `verify` in the sandbox. It fetches each cited file by raw URL at t
 
 `nix develop` enters the dev shell and puts `skill-citations` and `skill-citations-tests` on the path (`menu` lists them, and each takes `--help`).
 `nix run github:nhooey/agent-skills-nix#reconcile` reconciles the project AI skills declared in `.agents/skills.yaml` into `.agents/skills/`.
-`nix flake check` runs the citation checks of `skills/` and of the fixture in `tests/fixtures/uix-fixture`, which cites pitch-io/uix at a hash-named release, and the tests in `tests/unit/` (`skill-citations-tests` runs them alone).
+`nix flake check` builds every skill package and runs the citation checks of `skills/` and `tests/fixtures/uix-fixture` (which cites pitch-io/uix at a hash-named release), `skill-citations-tests`, `trigger-evals-tests`, `plans`, and `treefmt`.
 `nix fmt` formats with treefmt.
 
 ## License
